@@ -11,11 +11,13 @@
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+
+  --accent: #646cff;
 }
 
 a {
   font-weight: 500;
-  color: #646cff;
+  color: var(--accent);
   text-decoration: inherit;
 }
 a:hover {
@@ -47,11 +49,69 @@ button {
   transition: border-color 0.25s;
 }
 button:hover {
-  border-color: #646cff;
+  border-color: var(--accent);
 }
 button:focus,
 button:focus-visible {
   outline: 4px auto -webkit-focus-ring-color;
+}
+
+/* ---------- Service Form styling ---------- */
+
+#root {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding: 2.5rem 1.5rem;
+}
+
+h2 {
+  text-align: center;
+  margin: 0 0 1.5rem;
+}
+
+/* the div App renders (h2 + Form) */
+#root > div {
+  width: 100%;
+  max-width: 380px;
+  background: #2d2d2d;
+  border: 1px solid #3a3a3a;
+  border-radius: 10px;
+  padding: 1.75rem;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+}
+
+label {
+  font-size: 0.85rem;
+  color: purple;
+  margin-top: 0.75rem;
+}
+label:first-of-type {
+  margin-top: 0;
+}
+
+input[type="text"] {
+  font-size: 1rem;
+  color: inherit;
+  background: #1a1a1a;
+  border: 1px solid #3a3a3a;
+  border-radius: 6px;
+  padding: 0.55rem 0.7rem;
+  margin-top: 0.35rem;
+}
+input[type="text"]:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+h4 {
+  text-align: center;
+  color: var(--accent);
+  margin: 1.25rem 0 0;
 }
 
 @media (prefers-color-scheme: light) {
@@ -64,5 +124,14 @@ button:focus-visible {
   }
   button {
     background-color: #f9f9f9;
+  }
+  #root > div {
+    background: #f9f9f9;
+    border-color: #e0e0e0;
+  }
+  input[type="text"] {
+    background: #ffffff;
+    border-color: #d0d0d0;
+    color: #213547;
   }
 }
